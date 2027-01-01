@@ -22,6 +22,10 @@ product:
 
 A document's `sources` lists source names, or their stable IDs when supplied. The registry needs only a name and URL per system. A second interface can point to the same payload. If two API operations deliver different records, give the second payload its own profile and bind each operation to the appropriate one. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
 
+## Process repeated lookups with the Open Semantics plugin
+
+When you install Open Semantics with the Open Data Products SDK, the plugin uses the SDK workspace’s SQLite database as a vocabulary cache. In a batch of products, recurring field names can reuse fresh results for the same service, language and search configuration. This reduces requests to the vocabulary service and can speed up large runs. Initialize workspace storage before the first cached run. The CLI and MCP server use the same workspace cache. [Open Semantics cache setup and controls](https://github.com/Open-Data-Product-Initiative/open-semantics/blob/v0.1.5/docs/usage.md)
+
 ## Choose a matching method
 
 | Value | What the score measures | When to use it |
