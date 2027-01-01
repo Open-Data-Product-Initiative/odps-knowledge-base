@@ -1,0 +1,32 @@
+@prefix sem: <urn:odp-sdk:semantics:v1:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Require a typed annotation root, including when the input graph is empty.
+[] a sh:NodeShape ;
+   sh:targetNode sem:PayloadSemantics ;
+   sh:property [ sh:path [ sh:inversePath rdf:type ] ; sh:minCount 1 ] .
+
+[] a sh:NodeShape ;
+   sh:targetClass sem:PayloadSemantics ;
+   sh:property [ sh:path sem:format_version ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("1.0" "1.1") ] ;
+   sh:property [ sh:path sem:scope ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "observed_sample_only" ] ;
+   sh:property [ sh:path sem:path_notation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+   sh:property [ sh:path sem:generated_at ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+   sh:property [ sh:path sem:confidenceMethod ; sh:minCount 1 ; sh:maxCount 1 ;
+                 sh:in ("exact" "normalized-levenshtein" "jaro-winkler" "jaccard" "mixed") ] ;
+   sh:property [ sh:path sem:service ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+   sh:property [ sh:path sem:unresolvedPath ; sh:datatype xsd:string ] ;
+   sh:property [ sh:path sem:mapping ; sh:class sem:FieldMapping ] .
+
+[] a sh:NodeShape ;
+   sh:targetClass sem:FieldMapping ;
+   sh:property [ sh:path sem:concept ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+   sh:property [ sh:path sem:structural_path ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+   sh:property [ sh:path sem:observed_pointer ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+   sh:property [ sh:path sem:decision ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("proposed" "accepted") ] ;
+   sh:property [ sh:path sem:selection ; sh:minCount 1 ; sh:maxCount 1 ;
+                 sh:in ("automatic" "llm" "explicit") ] ;
+   sh:property [ sh:path sem:confidence ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+                 sh:minInclusive 0 ; sh:maxInclusive 100 ] .
