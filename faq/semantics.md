@@ -1,10 +1,10 @@
 # How do I describe a payload and interpret its assessment?
 
-In ODPS 4.3 RC, a product can declare its subject and describe the data it delivers. Start with the description a consumer needs. Add an assessment when you have evidence to share. [ODPS Data Semantics](https://opendataproducts.org/v4.3RC/#data-semantics)
+In ODPS 4.3 RC, a payload profile describes the fields a consumer receives. Start with the default payload. Add an assessment when you have evidence to share. [ODPS Data Semantics](https://opendataproducts.org/v4.3RC/#data-semantics)
 
-## Describe a product and a payload
+## Describe a payload
 
-An accounts product has customer accounts as its subject. Its API delivers account records. The product description and the default payload profile can cite the same glossary.
+An accounts API returns an account identifier. Its default payload profile links the field to the definition a consumer should use.
 
 ```yaml
 product:
@@ -12,12 +12,6 @@ product:
     sources:
       - name: Accounts glossary
         url: https://example.org/glossary
-    productSemantics:
-      format: text/turtle
-      sources: [Accounts glossary]
-      spec: |
-        @prefix dct: <http://purl.org/dc/terms/> .
-        <urn:product:accounts> dct:subject <urn:concept:customer-account> .
     payloads:
       default:
         format: application/ld+json
