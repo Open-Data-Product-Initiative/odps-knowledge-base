@@ -61,3 +61,15 @@ Record the counts and round percentages to the nearest integer, with halves roun
 ## Validate and share
 
 Validate the product and report separately against their respective schemas. The RC reference checker also verifies counts, phase dependencies, candidate references and coverage arithmetic. A passing result establishes structural consistency. To verify a mapping, check the evidence against the vocabulary and the intended meaning of the field. When packaging local artifacts, preserve relative paths and record unresolved external dependencies. [Product schema](https://opendataproducts.org/v4.3RC/schema/odps.json) · [Report schema](https://opendataproducts.org/v4.3RC/schema/assessment-report.json) · [Reference checker](https://github.com/Open-Data-Product-Initiative/v4.3RC/blob/main/drafts/semantics/assessment_report.py)
+
+### Validate the annotation in any of the eight formats
+
+First identify the annotation model. A media type identifies how to read the bytes. Two JSON files can describe fields using different models. The following checks apply to the **Open Semantics SDK 0.1.5 payload mappings**.
+
+| Annotation format | Content check |
+|---|---|
+| JSON, YAML | Parse the document into JSON-compatible data, then validate the SDK mapping document against its [versioned JSON Schema](https://github.com/Open-Data-Product-Initiative/open-semantics/blob/v0.1.5/src/open_data_products_semantics/data/semantic-document.schema.json). This schema covers the full mapping document. The SDK's compact JSON field list is a separate representation. |
+| Turtle, RDF/XML, JSON-LD, N-Triples | Parse the declared serialization into an RDF graph. Apply the [SDK payload mapping shapes](semantics/sdk-payload-mappings.shacl.ttl) to that graph. |
+| TriG, N-Quads | Parse as an RDF dataset. Validate the graph containing the annotation with the same shapes. SDK exports place the annotation in the default graph. If a publisher selects a named graph, validate that graph individually. |
+
+For example, a missing concept IRI or an unknown mapping decision fails the graph check. The shapes also require a typed annotation root so that an empty graph fails. Other RDF vocabularies can define their own shapes. A reviewer still needs evidence to decide whether the concept fits the field. [W3C SHACL](https://www.w3.org/TR/shacl/)
