@@ -35,7 +35,7 @@
 
 <table>
   <tr>
-    <td align="center" width="20%"><h1>34</h1><strong>FAQs</strong></td>
+    <td align="center" width="20%"><h1>35</h1><strong>FAQs</strong></td>
     <td align="center" width="20%"><h1>14</h1><strong>Examples</strong></td>
     <td align="center" width="20%"><h1>20</h1><strong>SDK Guides</strong></td>
     <td align="center" width="20%"><h1>3</h1><strong>Resources</strong></td>
@@ -96,6 +96,7 @@ Use these when you are defining one data product and its metadata, contract, pri
 - [What does a complete ODPS-compliant product look like?](faq/full-example.md)
 - [What are the required and optional sections in ODPS?](faq/required-optional.md)
 - [How do I define metadata for my data product?](faq/define-metadata.md)
+- [How do I describe a payload and interpret its assessment in ODPS 4.3 RC?](faq/semantics.md)
 - [How do I define related products and use cases?](faq/define-related.md)
 
 **Strategy and business value**
