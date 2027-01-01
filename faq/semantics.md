@@ -72,7 +72,7 @@ First identify the annotation model. A media type identifies how to read the byt
 
 | Annotation format | Content check |
 |---|---|
-| JSON, YAML | Parse the document into JSON-compatible data, then validate the SDK mapping document against its [versioned JSON Schema](https://github.com/Open-Data-Product-Initiative/open-semantics/blob/v0.1.5/src/open_data_products_semantics/data/semantic-document.schema.json). This schema covers the full mapping document. The SDK's compact JSON field list is a separate representation. |
+| JSON, YAML | Parse the document into JSON-compatible data, then validate the SDK mapping document against its [versioned JSON Schema](https://github.com/Open-Data-Product-Initiative/open-semantics/blob/v0.1.5/src/open_data_products_semantics/data/semantic-document.schema.json). This schema covers the full mapping document. For a compact SDK field list, use the [compact JSON Schema](semantics/field-meanings.schema.json). |
 | Turtle, RDF/XML, JSON-LD, N-Triples | Parse the declared serialization into an RDF graph. Apply the [SDK payload mapping shapes](semantics/sdk-payload-mappings.shacl.ttl) to that graph. |
 | TriG, N-Quads | Parse as an RDF dataset. Validate the graph containing the annotation with the same shapes. SDK exports place the annotation in the default graph. If a publisher selects a named graph, validate that graph individually. |
 
