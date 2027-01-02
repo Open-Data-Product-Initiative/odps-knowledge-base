@@ -1,6 +1,6 @@
 # How do I describe a payload and interpret its assessment?
 
-In ODPS 4.3 RC, a payload profile describes the fields a consumer receives. Start with the default payload. Add an assessment when you have evidence to share. [ODPS Data Semantics](https://opendataproducts.org/v4.3RC/#data-semantics)
+In ODPS 4.3 RC, a payload profile describes the fields a consumer receives. Start with the default payload. Add an assessment when you have evidence to share. [ODPS Semantics](https://opendataproducts.org/v4.3RC/#semantics)
 
 ## Describe a payload
 
@@ -36,6 +36,40 @@ When you install Open Semantics with the Open Data Products SDK, the plugin uses
 | `mixed` | Highest available score across the four component methods. | Comparing candidates across several lexical measures. |
 
 For a mixed run, the report records `assessment.method: mixed`. A candidate can have `winningMethod: jaro-winkler` and a separate score for each component. Matching “bank” exactly can still return both a financial institution and a riverbank. Use the definition, context and provenance to decide whether to accept a proposed mapping. Document normalization and tie handling where the scores are produced.
+
+## Interoperable assessment report profile
+
+A payload profile in `product.semantics.payloads` can link to detailed evidence through `report.$ref`. Use the optional RC report format when another tool needs to read the field-level results. The inline `assessment` stays with the payload. [ODPS assessment fields](https://opendataproducts.org/v4.3RC/#assessment)
+
+For example, the [weather report](https://opendataproducts.org/v4.3RC/semantics-examples/assessment-report.json) records a proposed mapping for `/wind` and a partial search for `/pressure`. A consumer can follow that evidence from the summary coverage score down to a single field. Validate the complete report against the [RC report JSON Schema](https://opendataproducts.org/v4.3RC/schema/assessment-report.json).
+
+Paths in the table start at the report root. `[]` identifies an array entry.
+
+| Attribute | Type | Options | Description |
+|---|---|---|---|
+| **reportType** | string | `odps-semantic-assessment-report` | Required. Identifies this report profile. |
+| **reportVersion** | string | `1.0-draft` | Required. Identifies the report version. |
+| **profileSchema** | string | Nonempty URI-reference | Required. Identifies the JSON Schema for the report. |
+| **artifact** | object | `reference`, `version` | Required. Identifies the assessed annotation by reference. Its version is optional. |
+| **scope** | object | `kind`, `description`, `pathNotation` | Required. Identifies the assessment population, describes it, and states how field paths are written. `kind` accepts `observedSample`, `completeSchema`, or `declaredSet`. |
+| **assessment** | object | `method`, `assessedAt` | Required. Records the matching method and assessment time. Both fields are required. |
+| **assessment.method** | string | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `mixed` | Required. Records the selected matching method. A mixed run records `mixed` even when one component wins. [Method definitions](#choose-a-matching-method). |
+| **assessment.assessedAt** | string | RFC 3339 date-time | Required. Records when the assessment took place. |
+| **process** | object | `context`, `phases` | Required. Records inputs and processing steps, including failed searches. Disclose only authorized evidence. |
+| **fields** | array of objects | — | Required. Records field paths, searches and mapping decisions. Include one entry per assessed field. |
+| **metrics** | object | `candidateCoverage`, `mappingCoverage`, `acceptedCoverage` | Required. Records the shares of fields with candidates, with a mapping, or with an accepted mapping. Each measure provides its method, numerator, denominator and value. [Calculation rules](https://github.com/Open-Data-Product-Initiative/v4.3RC/blob/main/drafts/semantics/methods/field-coverage-v1.md) |
+| **confidenceMethod** | string | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `mixed` | Optional. Identifies the method used to score candidate labels. |
+| **confidenceNormalization** | string | — | Optional. Describes how labels were normalized before scoring. Supply nonempty text. |
+| **scoringThreshold** | integer | 0–100 | Optional. Records the threshold used for automatic selection. |
+| **fields[].mapping.confidence** | integer or null | 0–100 or `null` | Optional. Confidence recorded for the selected field-to-concept mapping. |
+| **fields[].mapping.selectionMethod** | string | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `llm` | Optional. Identifies how the mapping was selected. |
+| **fields[].mapping.selectionScore** | integer | 0–100 | Optional. Score used in that selection. |
+| **fields[].candidates[].confidence** | integer or null | 0–100 or `null` | Optional. Confidence recorded for this candidate. |
+| **fields[].candidates[].methodScores** | object | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard` | Optional. When supplied, includes all four scores. Each is an integer from 0 to 100 or `null`. |
+| **fields[].candidates[].winningMethod** | string or null | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `null` | Optional. Identifies the winning component method when available. |
+| **fields[].candidates[].discovery[].labelSimilarity** | integer | 0–100 | Optional. Records label similarity for a particular search result. |
+| **fields[].candidates[].scores** | array of objects | — | Optional. Each measurement records its kind, value, scale, method and calibration status. |
+| **fields[].candidates[].evidence** | array of objects | — | Optional. Records supporting evidence for this candidate. |
 
 ## Read a report
 
