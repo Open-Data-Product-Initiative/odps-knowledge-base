@@ -41,7 +41,7 @@ When you install Open Semantics with the Open Data Products SDK, the plugin uses
 | `jaccard` | Number of shared distinct tokens divided by the number of distinct tokens in either label. | Multiword labels where word order varies. |
 | `mixed` | Highest available score across the four component methods. | Comparing candidates across several lexical measures. |
 
-For a mixed run, the report records `assessment.method: mixed`. A candidate can have `winningMethod: jaro-winkler` and a separate score for each component. Matching “bank” exactly can still return both a financial institution and a riverbank. Use the definition, context and provenance to decide whether to accept a proposed mapping. Document normalization and tie handling where the scores are produced.
+For mixed payload analysis, the ODPS payload profile records `method: mixed`. A candidate can have `winningMethod: jaro-winkler` and a separate score for each component. Matching “bank” exactly can still return both a financial institution and a riverbank. Use the definition, context and provenance to decide whether to accept a proposed mapping. Document normalization and tie handling where the scores are produced.
 
 ## Interoperable assessment report profile
 
@@ -54,17 +54,15 @@ Paths in the table start at the report root. `[]` identifies an array entry.
 | Attribute | Type | Options | Description |
 |---|---|---|---|
 | **reportType** | string | `odps-semantic-assessment-report` | Required. Identifies this report profile. |
-| **reportVersion** | string | `1.0-draft` | Required. Identifies the report version. |
+| **reportVersion** | string | `1.1-draft` | Required. Identifies the report version. |
 | **profileSchema** | string | Nonempty URI-reference | Required. Identifies the JSON Schema for the report. |
 | **artifact** | object | `reference`, `version` | Required. Identifies the assessed annotation by reference. Its version is optional. |
 | **scope** | object | `kind`, `description`, `pathNotation` | Required. Identifies the assessment population, describes it, and states how field paths are written. `kind` accepts `observedSample`, `completeSchema`, or `declaredSet`. |
-| **assessment** | object | `method`, `assessedAt` | Required. Records the matching method and assessment time. Both fields are required. |
-| **assessment.method** | string | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `mixed` | Required. Records the selected matching method. A mixed run records `mixed` even when one component wins. [Method definitions](#choose-a-matching-method). |
+| **assessment** | object | `assessedAt` | Required. Records when the assessment took place. |
 | **assessment.assessedAt** | string | RFC 3339 date-time | Required. Records when the assessment took place. |
 | **process** | object | `context`, `phases` | Required. Records inputs and processing steps, including failed searches. Disclose only authorized evidence. |
 | **fields** | array of objects | — | Required. Records field paths, searches and mapping decisions. Include one entry per assessed field. |
 | **metrics** | object | `candidateCoverage`, `mappingCoverage`, `acceptedCoverage` | Required. Records the shares of fields with candidates, with a mapping, or with an accepted mapping. Each measure provides its method, numerator, denominator and value. [Calculation rules](https://github.com/Open-Data-Product-Initiative/v4.3RC/blob/main/drafts/semantics/methods/field-coverage-v1.md) |
-| **confidenceMethod** | string | `exact`, `normalized-levenshtein`, `jaro-winkler`, `jaccard`, `mixed` | Optional. Identifies the method used to score candidate labels. |
 | **confidenceNormalization** | string | — | Optional. Describes how labels were normalized before scoring. Supply nonempty text. |
 | **scoringThreshold** | integer | 0–100 | Optional. Records the threshold used for automatic selection. |
 | **fields[].mapping.confidence** | integer or null | 0–100 or `null` | Optional. Confidence recorded for the selected field-to-concept mapping. |
