@@ -19,7 +19,7 @@ product:
           {"@context":{"accountId":"https://example.org/glossary/account-id"}}
 ```
 
-List shared vocabularies once under `product.semantics.sources`. Each entry requires a name and URL. If the product also delivers transactions, add a `transactions` profile beside `default` under `product.semantics.payloads`. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
+List shared vocabularies once under `product.semantics.sources`. Each entry requires a name and URL. If the product also delivers transactions, add a `transactions` profile beside `default` under `product.semantics.payloads`. The access item that delivers transactions can then select it with `semantics: transactions`. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
 
 ## Process repeated lookups with the Open Semantics plugin
 
