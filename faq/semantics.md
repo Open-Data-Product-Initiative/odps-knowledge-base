@@ -109,4 +109,6 @@ First identify the annotation model. A media type identifies how to read the byt
 | Turtle, RDF/XML, JSON-LD, N-Triples | Parse the declared serialization into an RDF graph. Apply the [SDK payload mapping shapes](semantics/sdk-payload-mappings.shacl.ttl) to that graph. |
 | TriG, N-Quads | Parse as an RDF dataset. Validate the graph containing the annotation with the same shapes. SDK exports place the annotation in the default graph. If a publisher selects a named graph, validate that graph individually. |
 
+In the SDK mapping document, each field’s confidence is stored in `mappings[].confidence`. In the compact field list, it is stored in `[].confidence`. Both accept a score from 0 to 100 or `null` for an unavailable score.
+
 For example, a missing concept IRI or an unknown mapping decision fails the graph check. The shapes also require a typed annotation root so that an empty graph fails. Other RDF vocabularies can define their own shapes. A reviewer still needs evidence to decide whether the concept fits the field. [W3C SHACL](https://www.w3.org/TR/shacl/)
