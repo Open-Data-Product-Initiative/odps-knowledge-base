@@ -39,7 +39,7 @@ For a mixed run, the report records `assessment.method: mixed`. A candidate can 
 
 ## Interoperable assessment report profile
 
-A payload profile in `product.semantics.payloads` can link to detailed evidence through `report.$ref`. Use the optional RC report format when another tool needs to read the field-level results. The inline `assessment` stays with the payload. [ODPS assessment fields](https://opendataproducts.org/v4.3RC/#assessment)
+A payload profile in `product.semantics.payloads` can link to detailed evidence through `assessment.$ref`. Use the optional RC report format when another tool needs to read the field-level results. A file-based payload can use two references. The profile’s `$ref` identifies the annotation, and `assessment.$ref` identifies its report. For an inline summary, put the summary fields directly inside `assessment`. [ODPS assessment fields](https://opendataproducts.org/v4.3RC/#assessment)
 
 For example, the [weather report](https://opendataproducts.org/v4.3RC/semantics-examples/assessment-report.json) records a proposed mapping for `/wind` and a partial search for `/pressure`. A consumer can follow that evidence from the summary coverage score down to a single field. Validate the complete report against the [RC report JSON Schema](https://opendataproducts.org/v4.3RC/schema/assessment-report.json).
 
