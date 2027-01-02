@@ -15,12 +15,11 @@ product:
     payloads:
       default:
         format: application/ld+json
-        sources: [Accounts glossary]
         spec: |
           {"@context":{"accountId":"https://example.org/glossary/account-id"}}
 ```
 
-A document's `sources` lists source names, or their stable IDs when supplied. The registry needs only a name and URL per system. A second interface can point to the same payload. If two API operations deliver different records, give the second payload its own profile and bind each operation to the appropriate one. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
+List shared vocabularies once under `product.semantics.sources`. Each entry requires a name and URL. If the product also delivers transactions, add a `transactions` profile beside `default` under `product.semantics.payloads`. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
 
 ## Process repeated lookups with the Open Semantics plugin
 
