@@ -1,25 +1,31 @@
 # How do I describe a payload and interpret its assessment?
 
-In ODPS 4.3 RC, a payload profile describes the fields a consumer receives. Start with the default payload. Add an assessment when you have evidence to share. [ODPS Semantics](https://opendataproducts.org/v4.3RC/#semantics)
+In ODPS 4.3 RC, a payload profile describes the fields a consumer receives. Start with the default payload. Add an assessment when you have evidence to share. [Data Semantics in ODPS 4.3 RC](https://opendataproducts.org/v4.3RC/#data-semantics)
 
-## Describe a payload
+<a id="describe-a-payload"></a>
 
-An accounts API returns an account identifier. Its default payload profile links the field to the definition a consumer should use.
+## Define a payload profile and select it from Data Access
+
+An accounts API returns `{"accountId":"A123"}`. Define what `accountId` means under `product.semantics.payloads.default`. Then set the access item’s `semantics` field to the path of that profile.
 
 ```yaml
+schema: https://opendataproducts.org/v4.3RC/schema/odps.json
+version: '4.3'
 product:
   semantics:
-    sources:
-      - name: Accounts glossary
-        url: https://example.org/glossary
     payloads:
       default:
         format: application/ld+json
         spec: |
           {"@context":{"accountId":"https://example.org/glossary/account-id"}}
+  dataAccess:
+    default:
+      outputPortType: API
+      format: JSON
+      semantics: '#/product/semantics/payloads/default'
 ```
 
-List shared vocabularies once under `product.semantics.sources`. Each entry requires a name and URL. If the product also delivers transactions, add a `transactions` profile beside `default` under `product.semantics.payloads`. The access item that delivers transactions can then select it with `semantics: '#/product/semantics/payloads/transactions'`. [Example product and external profiles](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
+A consumer follows the quoted path from the product document root to the profile, then uses its annotation to find the glossary definition for `accountId`. Another access item serving the same payload can reuse that path. For a different payload, add a named profile such as `transactions` and point its access item to `#/product/semantics/payloads/transactions`. [Example with two interfaces](https://opendataproducts.org/v4.3RC/semantics-examples/product.yaml)
 
 ## Process repeated lookups with the Open Semantics plugin
 
